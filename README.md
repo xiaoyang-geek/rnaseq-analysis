@@ -4,6 +4,8 @@
 
 > 作者：xiaoyang · GitHub: [@xiaoyang-geek](https://github.com/xiaoyang-geek)
 
+> 想先快速了解整个项目？看单文件总结：[SUMMARY.md](SUMMARY.md)。
+
 ![Trinity](https://img.shields.io/badge/Trinity-2.11.0-2E8B57)
 ![RSEM](https://img.shields.io/badge/RSEM-expression%20quantification-4B8BBE)
 ![R](https://img.shields.io/badge/R-4.3-276DC3?logo=r&logoColor=white)
@@ -47,6 +49,7 @@ FASTQ → fastp → Trinity → longest isoform → cd-hit-est → TransDecoder 
 ```text
 rnaseq-analysis/
 ├── README.md
+├── SUMMARY.md                          # 单文件项目总结
 ├── docs/
 │   ├── denovo-rnaseq-notes.md          # 完整的中文分析笔记
 │   ├── denovo-rnaseq-notes.pdf         # 笔记的 PDF 版
