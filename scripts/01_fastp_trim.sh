@@ -93,6 +93,12 @@ for f1 in "${r1_files[@]}"; do
     -h "$OUT_DIR/fastp/${sample}.fastp.html" \
     -j "$OUT_DIR/fastp/${sample}.fastp.json" \
     > "$OUT_DIR/logs/${sample}.fastp.log" 2>&1
+
+  if [[ ! -s "$OUT_DIR/clean/${sample}_clean_1.fastq.gz" || \
+        ! -s "$OUT_DIR/clean/${sample}_clean_2.fastq.gz" ]]; then
+    echo "ERROR: fastp did not produce clean reads for $sample" >&2
+    exit 1
+  fi
 done
 
 echo "Done. Clean reads are in: $OUT_DIR/clean"

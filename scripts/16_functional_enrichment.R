@@ -91,20 +91,25 @@ if (args$mode == "custom") {
       names(tn)[1:2] <- c("term", "name")
     }
     tn <- unique(tn[, c("term", "name")])
-    t2n <- setNames(as.character(tn$name), as.character(tn$term))
+    t2n <- data.frame(
+      term = as.character(tn$term),
+      name = as.character(tn$name),
+      stringsAsFactors = FALSE
+    )
   }
 
-  enrich <- enricher(
+  enricher_args <- list(
     gene = genes,
     universe = background,
     TERM2GENE = t2g,
-    TERM2NAME = t2n,
     pvalueCutoff = args$padj,
     qvalueCutoff = args$qvalue,
     pAdjustMethod = "BH",
     minGSSize = args$min_gs_size,
     maxGSSize = args$max_gs_size
   )
+  if (!is.null(t2n)) enricher_args$TERM2NAME <- t2n
+  enrich <- do.call(enricher, enricher_args)
 
   result_df <- if (is.null(enrich)) {
     data.frame()

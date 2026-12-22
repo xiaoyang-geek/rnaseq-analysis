@@ -89,6 +89,10 @@ has_batch <- nzchar(args$batch_col) &&
   length(unique(meta[[args$batch_col]])) > 1
 if (has_batch) {
   meta[[args$batch_col]] <- factor(meta[[args$batch_col]])
+  if (nlevels(meta[[args$batch_col]]) >= nrow(meta)) {
+    stop("Batch column '", args$batch_col, "' has at least one level per sample; ",
+         "a batch effect cannot be estimated.")
+  }
   tab <- table(meta[[args$group_col]], meta[[args$batch_col]])
   if (any(rowSums(tab > 0) < 2)) {
     warning("Some groups occur in only one batch; group and batch may be confounded.")

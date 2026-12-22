@@ -133,6 +133,11 @@ for f1 in "${r1_files[@]}"; do
       "$f1" "$f2" "$INDEX_PREFIX" "$sample_prefix" \
       > "$OUT_DIR/logs/${sample}.rsem.log" 2>&1
   fi
+
+  if [[ ! -s "${sample_prefix}.genes.results" ]]; then
+    echo "ERROR: RSEM did not produce ${sample_prefix}.genes.results" >&2
+    exit 1
+  fi
 done
 
 printf 'sample\toverall_alignment_rate\n' > "$OUT_DIR/mapping_rates.tsv"

@@ -103,6 +103,11 @@ for f1 in "${r1_files[@]}"; do
     --min_contig_length "$MIN_CONTIG" \
     --output "$trinity_out" \
     > "$OUT_DIR/logs/${sample}.trinity.log" 2>&1
+
+  if [[ ! -s "$trinity_out/Trinity.fasta" ]]; then
+    echo "ERROR: Trinity did not produce $trinity_out/Trinity.fasta" >&2
+    exit 1
+  fi
 done
 
 echo "Done. Assemblies are in: $OUT_DIR"
