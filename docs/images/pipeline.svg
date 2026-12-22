@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748B"/></marker><filter id="shadow" x="-8%" y="-8%" width="116%" height="116%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/></filter></defs>
+<rect width="1500" height="900" fill="#FFFFFF"/>
+<text x="40" y="52" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">无参转录组（De Novo RNA-seq）分析流程</text>
+<text x="40" y="84" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">非模式生物 · 无参考基因组 · 从双端 FASTQ 到差异表达与功能富集</text>
+<text x="1460" y="52" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#94A3B8" text-anchor="end">xiaoyang-geek / rnaseq-analysis</text>
+<rect x="40" y="120" width="300" height="400" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="158" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">01 数据质控</text>
+<text x="60" y="182" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">FASTQ QC &amp; trimming</text>
+<rect x="60" y="205" width="260" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="190.0" y="232" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Raw paired-end FASTQ</text>
+<text x="190.0" y="252" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">sample_1.fastq.gz · sample_2.fastq.gz</text>
+<line x1="190" y1="269" x2="190" y2="303" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="305" width="260" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="190.0" y="332" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">fastp</text>
+<text x="190.0" y="352" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">adapter trimming · quality filtering</text>
+<line x1="190" y1="369" x2="190" y2="403" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="405" width="260" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="190.0" y="432" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Clean reads</text>
+<text x="190.0" y="452" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">FastQC · MultiQC</text>
+<text x="60" y="500" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">每个样本一对 reads；记录过滤前后 reads 数与 Q30。</text>
+<rect x="370" y="120" width="320" height="450" rx="18" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="390" y="158" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">02 从头组装</text>
+<text x="390" y="182" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Trinity + redundancy reduction</text>
+<rect x="390" y="205" width="280" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="530.0" y="232" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Trinity</text>
+<text x="530.0" y="252" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">per-sample de novo assembly</text>
+<line x1="530" y1="269" x2="530" y2="303" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="390" y="305" width="280" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="530.0" y="332" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Longest isoform</text>
+<text x="530.0" y="352" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">get_longest_isoform_seq_per_trinity_gene.pl</text>
+<line x1="530" y1="369" x2="530" y2="403" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="390" y="405" width="280" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="530.0" y="432" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Prefix + cd-hit-est</text>
+<text x="530.0" y="452" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">sample-prefixed, non-redundant transcripts</text>
+<text x="390" y="505" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">QC：seqkit stats · BUSCO（可选）</text>
+<text x="390" y="528" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#047857" text-anchor="start">输出：all_cdhit.fasta</text>
+<rect x="720" y="120" width="420" height="650" rx="18" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="740" y="158" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">03 注释与定量</text>
+<text x="740" y="182" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">functional annotation &amp; expression</text>
+<rect x="745" y="200" width="370" height="52" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="930.0" y="227" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Non-redundant transcriptome</text>
+<text x="930.0" y="247" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">all_cdhit.fasta</text>
+<line x1="820" y1="252" x2="820" y2="298" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1022" y1="252" x2="1022" y2="298" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="745" y="288" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#C2410C" text-anchor="start">功能注释</text>
+<text x="1035" y="288" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#C2410C" text-anchor="start">表达定量</text>
+<rect x="745" y="300" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="820.0" y="327" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">TransDecoder</text>
+<text x="820.0" y="347" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">ORF → protein</text>
+<line x1="820" y1="356" x2="820" y2="378" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="745" y="380" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="820.0" y="407" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">DIAMOND</text>
+<text x="820.0" y="427" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">Swiss-Prot / NR</text>
+<line x1="820" y1="436" x2="820" y2="458" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="745" y="460" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="820.0" y="487" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">eggNOG-mapper</text>
+<text x="820.0" y="507" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">GO · KEGG · COG · Pfam</text>
+<line x1="820" y1="516" x2="820" y2="538" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+<rect x="745" y="540" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="820.0" y="567" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">ColabFold</text>
+<text x="820.0" y="587" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">optional structure prediction</text>
+<text x="745" y="630" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">注释来源决定富集分析可用的基因集。</text>
+<text x="745" y="652" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">非模式生物优先用 eggNOG / 自定义 TERM2GENE。</text>
+<rect x="935" y="300" width="175" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1022.5" y="327" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">RSEM index</text>
+<text x="1022.5" y="347" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">rsem-prepare-reference</text>
+<line x1="1022" y1="356" x2="1022" y2="378" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="935" y="380" width="175" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1022.5" y="407" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">RSEM quantify</text>
+<text x="1022.5" y="427" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">paired-end · TPM/FPKM/count</text>
+<line x1="1022" y1="436" x2="1022" y2="458" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="935" y="460" width="175" height="56" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1022.5" y="487" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Expression matrices</text>
+<text x="1022.5" y="507" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">genes.results → count/TPM/FPKM</text>
+<text x="935" y="545" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">差异分析使用 count；</text>
+<text x="935" y="567" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">TPM/FPKM 用于可视化与样本间比较。</text>
+<rect x="1170" y="120" width="290" height="650" rx="18" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1190" y="158" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">04 差异与功能</text>
+<text x="1190" y="182" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">DE &amp; enrichment</text>
+<rect x="1190" y="220" width="250" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1315.0" y="247" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">DESeq2 / edgeR</text>
+<text x="1315.0" y="267" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">counts · negative binomial model</text>
+<line x1="1315" y1="284" x2="1315" y2="318" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1190" y="320" width="250" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1315.0" y="347" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Differential expression</text>
+<text x="1315.0" y="367" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">FDR · |log2FC| · QC plots</text>
+<line x1="1315" y1="384" x2="1315" y2="418" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1190" y="420" width="250" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1315.0" y="447" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">GO / KEGG ORA</text>
+<text x="1315.0" y="467" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">clusterProfiler · enricher</text>
+<line x1="1315" y1="484" x2="1315" y2="518" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1190" y="520" width="250" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1315.0" y="547" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">GSEA</text>
+<text x="1315.0" y="567" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">fgsea · MSigDB / custom GMT</text>
+<line x1="1315" y1="584" x2="1315" y2="618" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1190" y="620" width="250" height="64" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="1315.0" y="647" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Plots &amp; tables</text>
+<text x="1315.0" y="667" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle">PCA · MA · volcano · dotplot</text>
+<text x="1190" y="718" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start">输入：counts + 基因注释</text>
+<line x1="342" y1="300" x2="368" y2="300" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="692" y1="300" x2="718" y2="300" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1142" y1="300" x2="1168" y2="300" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="40" y1="812" x2="1460" y2="812" stroke="#E2E8F0" stroke-width="1"/>
+<text x="40" y="842" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#334155" text-anchor="start">主流程：FASTQ → fastp → Trinity → longest isoform → cd-hit-est → TransDecoder / RSEM → DIAMOND / eggNOG-mapper → DESeq2 / edgeR → ORA / GSEA</text>
+<text x="40" y="870" font-family="Microsoft YaHei, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start">实线 = 主流程；虚线 = 可选步骤。脚本见 scripts/；参数解释与常见问题见 docs/denovo-rnaseq-notes.md。</text>
+</svg>

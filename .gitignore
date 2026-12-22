@@ -1,0 +1,86 @@
+# Raw sequencing data and reference FASTA
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.bam
+*.bai
+*.fa
+*.fasta
+*.fna
+*.faa
+*.gff
+*.gff3
+*.bed
+*.zip
+*.tar
+*.tar.gz
+raw/
+data/
+clean/
+fq/
+fq1/
+
+# Assemblies and intermediate references
+*_trinity/
+Trinity.fasta
+Trinity.fasta.gene_trans_map
+*.Trinity.fasta
+all_longest.fasta
+all_cdhit.fasta
+*.transdecoder*
+*.cds
+*.pep
+longest_isoforms/
+prefixed/
+reference/
+assembly/
+
+# Databases and large gene-set files (the demo GMT is whitelisted below)
+*.dmnd
+*.bt2
+*.bt2l
+*.gmt
+databases/
+db/
+nr_*.fa
+*.accession2taxid
+*.taxdump*
+*_taxid.txt
+
+# Quantification and analysis outputs
+*.genes.results
+*.isoforms.results
+*.stat/
+*.cnt
+results/
+output/
+output_*/
+
+# Logs and generated reports
+*.log
+*.html
+*.json
+
+# R / RStudio state
+.Rhistory
+.RData
+*.RData
+.RData_old
+.Rhistory_old
+.Rproj.user/
+*.rds
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep the small format-demo gene-set file
+!examples/demo_genesets.gmt

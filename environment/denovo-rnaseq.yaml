@@ -1,0 +1,35 @@
+name: denovo-rnaseq
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - fastp
+  - fastqc
+  - multiqc
+  - trinity=2.11.0
+  - cd-hit
+  - transdecoder
+  - rsem
+  - bowtie2
+  - samtools
+  - seqkit
+  - diamond
+  - eggnog-mapper
+  - taxonkit
+  - csvtk
+  - seqtk
+  - busco
+  - r-base=4.3
+  - bioconductor-deseq2
+  - bioconductor-edger
+  - bioconductor-limma
+  - bioconductor-clusterprofiler
+  - bioconductor-fgsea
+  - bioconductor-go.db
+  - r-argparse
+  - r-ggplot2
+  - r-pheatmap
+  # For a model-organism GO/KEGG analysis, add the matching OrgDb package, e.g.
+  # - bioconductor-org.hs.eg.db
+  # ColabFold is kept in environment/colabfold.yaml because it is optional
+  # and has a heavier GPU/Python dependency footprint.

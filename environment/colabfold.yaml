@@ -1,0 +1,8 @@
+name: colabfold
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - colabfold
+  # Optional: install a CUDA-enabled build appropriate for your GPU/driver.
+  # CPU-only runs work but are much slower.
