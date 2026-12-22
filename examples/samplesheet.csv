@@ -1,0 +1,5 @@
+sample,group,fastq_1,fastq_2
+ctrl_1,control,raw/ctrl_1_1.fastq.gz,raw/ctrl_1_2.fastq.gz
+ctrl_2,control,raw/ctrl_2_1.fastq.gz,raw/ctrl_2_2.fastq.gz
+trt_1,treated,raw/trt_1_1.fastq.gz,raw/trt_1_2.fastq.gz
+trt_2,treated,raw/trt_2_1.fastq.gz,raw/trt_2_2.fastq.gz
